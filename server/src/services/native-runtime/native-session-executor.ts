@@ -4449,7 +4449,7 @@ function quarantinedOwnerStateRoot(scoped: string): string {
 
 export function verifyStoppedNativeSessionForContinuation(
   db: Db, run: Parameters<typeof verifyStoppedNativeSessionLineage>[1],
-) {
+): Promise<{ evidence: Record<string, unknown>; retire: () => boolean } | null> {
   return verifyStoppedNativeSessionLineage(db, run);
 }
 
